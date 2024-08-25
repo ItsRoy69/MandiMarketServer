@@ -38,3 +38,15 @@ exports.checkUser = async (req, res) => {
     res.status(400).json({ error: error.message });
   }
 };
+
+exports.getBusinessName = async (req, res) => {
+  try {
+    const user = await User.findById(req.userId);
+    if (!user) {
+      return res.status(404).json({ error: 'User not found' });
+    }
+    res.json({ businessName: user.businessName });
+  } catch (error) {
+    res.status(500).json({ error: 'Server error' });
+  }
+};
